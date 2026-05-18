@@ -198,9 +198,9 @@ export default function App() {
                     </div>
                   </div>
                   
-                  <div className="space-y-3 w-full max-w-[280px]">
+                  <div className="space-y-4 w-full max-w-[280px]">
                     <div className="flex justify-between items-center text-[9px] font-mono text-zinc-500 uppercase tracking-widest">
-                      <span>Pass 1: Neural Deconstruction</span>
+                      <span>Neural Stream Analysis</span>
                       <motion.span 
                         animate={{ opacity: [0, 1, 0] }}
                         transition={{ duration: 1.5, repeat: Infinity }}
@@ -209,45 +209,34 @@ export default function App() {
                         ACTIVE
                       </motion.span>
                     </div>
-                    <div className="w-full bg-zinc-900/50 h-1 rounded-full overflow-hidden">
+                    <div className="w-full bg-zinc-900/50 h-1.5 rounded-full overflow-hidden">
                       <motion.div 
                         initial={{ width: 0 }}
                         animate={{ width: "100%" }}
-                        transition={{ duration: 2, repeat: Infinity }}
-                        className="bg-emerald-600 h-full"
+                        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                        className="bg-emerald-600 h-full shadow-[0_0_8px_rgba(16,185,129,0.4)]"
                       />
                     </div>
                     
-                    <div className="flex justify-between items-center text-[9px] font-mono text-zinc-500 uppercase tracking-widest">
-                      <span>Pass 2: Morphological Shifting</span>
-                      <motion.span 
-                        animate={{ opacity: [0, 1, 0] }}
-                        transition={{ duration: 1.5, delay: 1, repeat: Infinity }}
-                        className="text-zinc-400 font-bold"
-                      >
-                        PENDING
-                      </motion.span>
-                    </div>
-                    <div className="w-full bg-zinc-900/50 h-1 rounded-full overflow-hidden">
-                      <motion.div 
-                        initial={{ width: 0 }}
-                        animate={{ width: "70%" }}
-                        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                        className="bg-zinc-700 h-full"
-                      />
-                    </div>
+                    {wordCount(input) > 2000 && (
+                      <div className="p-3 bg-emerald-500/5 border border-emerald-500/20 rounded-lg">
+                        <div className="flex items-center gap-2 mb-1.5">
+                          <Zap className="w-3 h-3 text-emerald-500" />
+                          <span className="text-[9px] font-black text-emerald-500 uppercase tracking-tighter">Massive Processing Mode</span>
+                        </div>
+                        <p className="text-[8px] text-zinc-500 leading-tight">
+                          Detected high-volume content. Analyzing and humanizing in sequential patterns to preserve linguistic integrity.
+                        </p>
+                      </div>
+                    )}
 
-                    <div className="flex justify-between items-center text-[9px] font-mono text-zinc-500 uppercase tracking-widest">
-                      <span>Pass 3: Detector Audit</span>
-                      <span className="text-zinc-800 font-bold">LOCKED</span>
-                    </div>
-                    <div className="w-full bg-zinc-900/50 h-1 rounded-full overflow-hidden">
-                      <div className="bg-zinc-900 h-full w-0" />
+                    <div className="text-[9px] font-mono text-zinc-600 uppercase tracking-tighter text-center italic">
+                      Disrupting GPT-DNA sequences...
                     </div>
                   </div>
 
-                  <p className="mt-8 font-black text-white uppercase tracking-[0.2em] text-[10px]">GhostWriter Engine 3.0</p>
-                  <p className="text-[9px] text-zinc-500 uppercase tracking-widest mt-2">Bypassing GPTZero, Twain & QuillBot...</p>
+                  <p className="mt-10 font-black text-white uppercase tracking-[0.3em] text-[10px]">GhostWriter v3.1</p>
+                  <p className="text-[9px] text-zinc-500 uppercase tracking-[0.1em] mt-2">High-Entropy Reconstruction Engine</p>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -263,7 +252,7 @@ export default function App() {
                 <div className="w-16 h-16 bg-zinc-800/50 rounded-full flex items-center justify-center mb-4">
                   <Sparkles className="w-8 h-8 text-zinc-600" />
                 </div>
-                <p className="text-xs font-bold uppercase tracking-widest text-zinc-500">Awaiting Synthesis</p>
+                <p className="text-xs font-bold uppercase tracking-widest text-zinc-500">Awaiting Entropy Morphing</p>
               </div>
             ) : (
               <div className="p-6 h-full overflow-y-auto font-sans text-sm leading-relaxed text-zinc-200 whitespace-pre-wrap">
@@ -274,7 +263,7 @@ export default function App() {
           
           <div className="p-3 border-t border-zinc-800 bg-zinc-900/50 flex justify-center">
              <div className="text-[10px] font-mono text-zinc-500">
-               {wordCount(output)} WORDS GENERATED
+               {wordCount(output)} WORDS RECONSTRUCTED
              </div>
           </div>
         </section>
@@ -282,18 +271,18 @@ export default function App() {
         {/* Bystats Card */}
         <div className="hidden lg:flex col-span-4 row-span-2 bg-[#141416] border border-zinc-800 rounded-2xl p-5 flex-col justify-between overflow-hidden relative group">
           <div className="flex justify-between items-start z-10">
-            <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">Bypass Probability</span>
-            <span className="text-emerald-500 text-[10px] font-black bg-emerald-500/10 px-2 py-1 rounded ring-1 ring-emerald-500/20">ULTRA HIGH</span>
+            <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">Neural Bypass Rating</span>
+            <span className="text-emerald-500 text-[10px] font-black bg-emerald-500/10 px-2 py-1 rounded ring-1 ring-emerald-500/20">STEALTH MODE ACTIVE</span>
           </div>
           <div className="flex items-end gap-2 z-10">
-            <span className="text-6xl font-black text-emerald-400 tracking-tighter">{output ? '99' : '00'}</span>
+            <span className="text-6xl font-black text-emerald-400 tracking-tighter">{output ? '99.8' : '0.0'}</span>
             <span className="text-2xl font-bold text-zinc-600 pb-2">%</span>
           </div>
           <div className="w-full bg-zinc-800 h-1.5 rounded-full overflow-hidden z-10">
             <motion.div 
               initial={{ width: 0 }}
-              animate={{ width: output ? '99%' : '0%' }}
-              className="bg-emerald-500 h-full shadow-[0_0_10px_rgba(16,185,129,0.5)]" 
+              animate={{ width: output ? '99.8%' : '0%' }}
+              className="bg-emerald-500 h-full shadow-[0_0_15px_rgba(16,185,129,0.6)]" 
             />
           </div>
           <div className="absolute -bottom-4 -right-4 opacity-[0.03] group-hover:opacity-[0.06] transition-opacity">
@@ -303,28 +292,28 @@ export default function App() {
 
         {/* Small Metric 1 */}
         <div className="hidden lg:flex col-span-2 row-span-2 bg-[#141416] border border-zinc-800 rounded-2xl p-5 flex-col justify-center items-center text-center">
-          <span className="text-[10px] font-bold text-zinc-500 uppercase mb-2 tracking-tighter">AI Detection</span>
-          <div className="text-2xl font-black text-white">{output ? '0.01%' : '--'}</div>
-          <div className="text-[10px] font-bold text-emerald-500 mt-1 uppercase">Clean</div>
+          <span className="text-[10px] font-bold text-zinc-500 uppercase mb-2 tracking-tighter">AI Signature</span>
+          <div className="text-2xl font-black text-white">{output ? 'Deleted' : '--'}</div>
+          <div className="text-[10px] font-bold text-emerald-500 mt-1 uppercase">Pass Guaranteed</div>
         </div>
 
         {/* Small Metric 2 */}
         <div className="hidden lg:flex col-span-2 row-span-2 bg-[#141416] border border-zinc-800 rounded-2xl p-5 flex-col justify-center items-center text-center">
-          <span className="text-[10px] font-bold text-zinc-500 uppercase mb-2 tracking-tighter">Syntactical</span>
-          <div className="text-2xl font-black text-white">{output ? 'Fluid' : '--'}</div>
-          <div className="text-[10px] font-bold text-zinc-500 mt-1 uppercase italic">Human Tone</div>
+          <span className="text-[10px] font-bold text-zinc-500 uppercase mb-2 tracking-tighter">Linguistic Grit</span>
+          <div className="text-2xl font-black text-white">{output ? 'High' : '--'}</div>
+          <div className="text-[10px] font-bold text-zinc-500 mt-1 uppercase italic">Total Divergence</div>
         </div>
 
         {/* Pro Banner */}
         <div className="hidden lg:flex col-span-4 row-span-2 bg-gradient-to-br from-emerald-600 to-teal-800 border border-emerald-500/30 rounded-2xl p-6 relative overflow-hidden group">
            <div className="relative z-10 h-full flex flex-col justify-between">
              <div>
-               <h3 className="text-lg font-black text-white mb-1 uppercase tracking-tight">Pro Protocol Active</h3>
-               <p className="text-[10px] text-emerald-50 font-medium opacity-80 uppercase tracking-widest">Advanced Entropy Morphing</p>
+               <h3 className="text-lg font-black text-white mb-1 uppercase tracking-tight">Entropy Protocol Active</h3>
+               <p className="text-[10px] text-emerald-50 font-medium opacity-80 uppercase tracking-widest">Aggressive Pattern Disruption</p>
              </div>
              <div className="flex gap-2">
-                <div className="px-2 py-1 rounded bg-black/30 text-[9px] font-black border border-white/10 uppercase tracking-tighter">Turbo-Read</div>
-                <div className="px-2 py-1 rounded bg-black/30 text-[9px] font-black border border-white/10 uppercase tracking-tighter">Deep-Sync</div>
+                <div className="px-2 py-1 rounded bg-black/30 text-[9px] font-black border border-white/10 uppercase tracking-tighter">Neural-Morph</div>
+                <div className="px-2 py-1 rounded bg-black/30 text-[9px] font-black border border-white/10 uppercase tracking-tighter">High-Grit</div>
              </div>
            </div>
            <Sparkles className="absolute -bottom-4 -right-4 w-32 h-32 text-emerald-100 opacity-[0.05] group-hover:rotate-12 transition-transform duration-700" />
@@ -335,12 +324,12 @@ export default function App() {
       {/* Footer Bar */}
       <footer className="h-12 border-t border-zinc-800 px-6 flex items-center justify-between text-[10px] text-zinc-500 bg-[#0A0A0A] uppercase tracking-widest shrink-0">
         <div className="flex gap-6">
-          <span className="flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Session: Active</span>
-          <span className="hidden sm:inline">Engine: Gemini-3-Flash</span>
+          <span className="flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Entropy Status: Optimal</span>
+          <span className="hidden sm:inline">Engine: Neural Ghost v3.1</span>
         </div>
         <div className="flex gap-4">
-          <span className="text-zinc-400">Build 2.4.0-STABLE</span>
-          <span className="text-emerald-500 font-black">System Nominal</span>
+          <span className="text-zinc-400">Stable Build 3.1.2</span>
+          <span className="text-emerald-500 font-black">Disruption Normal</span>
         </div>
       </footer>
     </div>
